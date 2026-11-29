@@ -1,0 +1,4 @@
+
+backups/
+*.backup
+.DS_Store
