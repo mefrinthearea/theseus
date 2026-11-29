@@ -1,0 +1,346 @@
+// ------------------------------------------------------------
+// 06 | Exit doorway (shared by both rooms)
+(DRAW_EXIT)
+// ------------------------------------------------------------
+// Exit opening: clear 48 words down the right wall.
+    @19743
+    D=A
+    @pointer
+    M=D
+    @48
+    D=A
+    @counter
+    M=D
+
+(EXIT_OPENING)
+    @pointer
+    A=M
+    M=0         // Erase the right-wall word
+    @32
+    D=A
+    @pointer
+    M=D+M
+    @counter
+    MD=M-1
+    @EXIT_OPENING
+    D;JGT
+
+// Paint the EXIT label, frame and arrow over the background.
+// OR adds black pixels without clearing the existing stone pattern.
+// Repeated vertical strips use OVERLAY_COLUMN.
+    @29728
+    D=-A
+    @19101
+    M=D|M
+    @30688
+    D=-A
+    @19133
+    M=D|M
+    @20512
+    D=A
+    @19165
+    M=D|M
+    @8672
+    D=A
+    @19197
+    M=D|M
+    @20512
+    D=A
+    @19229
+    M=D|M
+    @30688
+    D=-A
+    @19261
+    M=D|M
+    @29728
+    D=-A
+    @19293
+    M=D|M
+    @19613
+    D=A
+    @pointer
+    M=D
+    @4
+    D=A
+    @counter
+    M=D
+    @256
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_29_100_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_29_100_DONE)
+    @19741
+    D=A
+    @pointer
+    M=D
+    @8
+    D=A
+    @counter
+    M=D
+    @255
+    D=A
+    @pattern
+    M=D
+
+    @EXIT_29_104_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_29_104_DONE)
+    @20477
+    D=A
+    @pointer
+    M=D
+    @2
+    D=A
+    @counter
+    M=D
+    @4096
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_29_127_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_29_127_DONE)
+    @21021
+    D=A
+    @pointer
+    M=D
+    @8
+    D=A
+    @counter
+    M=D
+    @255
+    D=A
+    @pattern
+    M=D
+
+    @EXIT_29_144_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_29_144_DONE)
+    @21277
+    D=A
+    @pointer
+    M=D
+    @4
+    D=A
+    @counter
+    M=D
+    @256
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_29_152_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_29_152_DONE)
+    @4030
+    D=A
+    @19102
+    M=D|M
+    @19134
+    D=A
+    @pointer
+    M=D
+    @5
+    D=A
+    @counter
+    M=D
+    @520
+    D=A
+    @pattern
+    M=D
+
+    @EXIT_30_85_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_30_85_DONE)
+    @574
+    D=A
+    @19294
+    M=D|M
+    @19486
+    D=A
+    @pointer
+    M=D
+    @8
+    D=A
+    @counter
+    M=D
+    @1
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_30_96_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_30_96_DONE)
+    @128
+    D=A
+    @20286
+    M=D|M
+    @256
+    D=A
+    @20318
+    M=D|M
+    @512
+    D=A
+    @20350
+    M=D|M
+    @1024
+    D=A
+    @20382
+    M=D|M
+    @2048
+    D=A
+    @20414
+    M=D|M
+    @4096
+    D=A
+    @20446
+    M=D|M
+    @20478
+    D=A
+    @pointer
+    M=D
+    @2
+    D=A
+    @counter
+    M=D
+    @16383
+    D=A
+    @pattern
+    M=D
+
+    @EXIT_30_127_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_30_127_DONE)
+    @4096
+    D=A
+    @20542
+    M=D|M
+    @2048
+    D=A
+    @20574
+    M=D|M
+    @1024
+    D=A
+    @20606
+    M=D|M
+    @512
+    D=A
+    @20638
+    M=D|M
+    @256
+    D=A
+    @20670
+    M=D|M
+    @128
+    D=A
+    @20702
+    M=D|M
+    @21278
+    D=A
+    @pointer
+    M=D
+    @8
+    D=A
+    @counter
+    M=D
+    @1
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_30_152_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_30_152_DONE)
+    @19487
+    D=A
+    @pointer
+    M=D
+    @4
+    D=A
+    @counter
+    M=D
+    @1
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_31_96_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_31_96_DONE)
+    @21407
+    D=A
+    @pointer
+    M=D
+    @4
+    D=A
+    @counter
+    M=D
+    @1
+    D=-A
+    @pattern
+    M=D
+
+    @EXIT_31_156_DONE
+    D=A
+    @returnAddress
+    M=D
+    @OVERLAY_COLUMN
+    0;JMP
+
+(EXIT_31_156_DONE)
+

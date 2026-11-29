@@ -1,0 +1,64 @@
+// 10 | Trap control: adapted from Ani's CHECK_TRAP and death counter.
+// Columns 7,19 have safe rows 112 and 128; columns 13,25 have
+// safe rows 160 and 176. Only room 3 uses these coordinates.
+(CHECK_TRAP)
+    @row
+    D=M
+    @48
+    D=D-A
+    @CHECK_SOLID
+    D;JLT
+    @col
+    D=M
+    @7
+    D=D-A
+    @TRAP_A
+    D;JEQ
+    @col
+    D=M
+    @19
+    D=D-A
+    @TRAP_A
+    D;JEQ
+    @col
+    D=M
+    @13
+    D=D-A
+    @TRAP_B
+    D;JEQ
+    @col
+    D=M
+    @25
+    D=D-A
+    @CHECK_SOLID
+    D;JNE
+(TRAP_B)
+    @160
+    D=A
+    @safeStart
+    M=D
+    @TRAP_GAP
+    0;JMP
+(TRAP_A)
+    @112
+    D=A
+    @safeStart
+    M=D
+(TRAP_GAP)
+    @row
+    D=M
+    @safeStart
+    D=D-M
+    @TRAP_HIT
+    D;JLT
+    @32
+    D=D-A
+    @TRAP_HIT
+    D;JGE
+    @CHECK_SOLID
+    0;JMP
+(TRAP_HIT)
+    @deaths
+    M=M+1
+    @LOAD_ROOM
+    0;JMP
